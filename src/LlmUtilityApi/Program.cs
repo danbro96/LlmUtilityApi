@@ -4,6 +4,7 @@ using LlmUtilityApi.Dependencies;
 using LlmUtilityApi.Endpoints;
 using LlmUtilityApi.Mcp;
 using LlmUtilityApi.Services;
+using Lupira.Hosting.LanEdge;
 using Microsoft.OpenApi;
 using OpenTelemetry.Logs;
 using OpenTelemetry.Metrics;
@@ -155,10 +156,10 @@ if (allowedOrigins.Length > 0) app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
-
-// Keep the MCP surface LAN/WireGuard-only: 404 any /mcp request that arrived via the
+// Keep the MCP surface LAN/WireGuard-only: 404 any /mcp request that came through an edge proxy
+// (backstop behind the edge not routing /mcp at all).
 // Cloudflare Tunnel (backstop behind the tunnel ingress not routing /mcp at all).
-app.UseMcpLanOnly();
+app.UseLanOnlySurfaces("/mcp");
 
 app.MapOpenApi("/openapi/{documentName}.json").AllowAnonymous();
 app.MapScalarApiReference("/scalar", o => o

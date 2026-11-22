@@ -1,7 +1,9 @@
+# syntax=docker/dockerfile:1
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+COPY nuget.config ./
 COPY src/LlmUtilityApi/LlmUtilityApi.csproj src/LlmUtilityApi/
-RUN dotnet restore src/LlmUtilityApi/LlmUtilityApi.csproj
+RUN --mount=type=secret,id=packages_token,env=PACKAGES_TOKEN dotnet restore src/LlmUtilityApi/LlmUtilityApi.csproj
 COPY src/LlmUtilityApi/ src/LlmUtilityApi/
 RUN dotnet publish src/LlmUtilityApi/LlmUtilityApi.csproj -c Release -o /out --no-restore
 
