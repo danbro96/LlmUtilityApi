@@ -1,6 +1,6 @@
 # LlmUtilityApi
 
-A stateless .NET 10 **MCP tool server** for LLM agents. It exposes a catalog of deterministic utility
+A stateless .NET 11 **MCP tool server** for LLM agents. It exposes a catalog of deterministic utility
 tools (math, time, text/regex, json, crypto, random) plus web-`search` (SearXNG), a web-`fetch` tool,
 and document-text extraction, mounted over MCP Streamable HTTP. No UI, no database — pure/local
 computation except the two outbound tools (`search`, `fetch`).
