@@ -11,7 +11,7 @@ namespace LlmUtilityApi.Mcp;
 [McpServerToolType]
 public static class CryptoTools
 {
-    [McpServerTool(Name = "hash")]
+    [McpServerTool(Name = "hash", UseStructuredContent = true)]
     [Description("Hash a UTF-8 string. algorithm = sha256 (default), sha1, sha512, or md5. Returns lowercase hex.")]
     public static string Hash(
         [Description("The text to hash.")] string input,
@@ -29,7 +29,7 @@ public static class CryptoTools
         return Convert.ToHexStringLower(hash);
     }
 
-    [McpServerTool(Name = "hmac")]
+    [McpServerTool(Name = "hmac", UseStructuredContent = true)]
     [Description("HMAC of a UTF-8 message under a UTF-8 key. algorithm = sha256 (default), sha1, or sha512. Returns lowercase hex.")]
     public static string Hmac(
         [Description("The secret key (UTF-8).")] string key,
@@ -48,7 +48,7 @@ public static class CryptoTools
         return Convert.ToHexStringLower(mac);
     }
 
-    [McpServerTool(Name = "encode")]
+    [McpServerTool(Name = "encode", UseStructuredContent = true)]
     [Description("Encode a UTF-8 string. scheme = base64, base64url, hex, or url.")]
     public static string Encode(
         [Description("The text to encode.")] string input,
@@ -65,7 +65,7 @@ public static class CryptoTools
         };
     }
 
-    [McpServerTool(Name = "decode")]
+    [McpServerTool(Name = "decode", UseStructuredContent = true)]
     [Description("Decode to a UTF-8 string. scheme = base64, base64url, hex, or url.")]
     public static string Decode(
         [Description("The encoded text.")] string input,
@@ -88,7 +88,7 @@ public static class CryptoTools
         }
     }
 
-    [McpServerTool(Name = "jwt_decode")]
+    [McpServerTool(Name = "jwt_decode", UseStructuredContent = true)]
     [Description("Decode a JWT's header and payload (base64url). Does NOT verify the signature.")]
     public static JwtParts JwtDecode(
         [Description("The JWT (header.payload.signature).")] string token)
@@ -106,11 +106,11 @@ public static class CryptoTools
         }
     }
 
-    [McpServerTool(Name = "uuid")]
+    [McpServerTool(Name = "uuid", UseStructuredContent = true)]
     [Description("Generate a UUID v7 (time-ordered).")]
     public static string Uuid() => Guid.CreateVersion7().ToString();
 
-    [McpServerTool(Name = "ulid")]
+    [McpServerTool(Name = "ulid", UseStructuredContent = true)]
     [Description("Generate a ULID (lexicographically sortable, Crockford base32).")]
     public static string NewUlid() => global::System.Ulid.NewUlid().ToString();
 

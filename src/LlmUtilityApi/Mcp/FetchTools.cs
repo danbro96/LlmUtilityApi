@@ -12,7 +12,7 @@ public sealed class FetchTools
 
     public FetchTools(SafeFetchService fetch) => _fetch = fetch;
 
-    [McpServerTool(Name = "fetch_url")]
+    [McpServerTool(Name = "fetch_url", UseStructuredContent = true)]
     [Description("Fetch a web page over HTTP(S) and return its readable text. HTML is reduced to the main " +
         "article text (title/byline included); other content types return the raw body. Private, loopback, " +
         "and link-local addresses are refused (SSRF guard), and the body is read under a size cap.")]

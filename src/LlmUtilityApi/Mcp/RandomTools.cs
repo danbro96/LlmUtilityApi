@@ -8,7 +8,7 @@ namespace LlmUtilityApi.Mcp;
 [McpServerToolType]
 public static partial class RandomTools
 {
-    [McpServerTool(Name = "random")]
+    [McpServerTool(Name = "random", UseStructuredContent = true)]
     [Description("Generate random integers in [min, max] (inclusive). Optionally several, optionally seeded for reproducibility.")]
     public static IReadOnlyList<int> Random(
         [Description("Inclusive lower bound.")] int min,
@@ -22,7 +22,7 @@ public static partial class RandomTools
         return Enumerable.Range(0, count).Select(_ => rng.Next(min, max == int.MaxValue ? max : max + 1)).ToList();
     }
 
-    [McpServerTool(Name = "dice")]
+    [McpServerTool(Name = "dice", UseStructuredContent = true)]
     [Description("Roll dice in NdM(+/-K) notation, e.g. '2d6+1' or '4d8'. Returns the individual rolls and the total.")]
     public static DiceResult Dice(
         [Description("Dice notation, e.g. '3d6+2'.")] string notation,
@@ -41,7 +41,7 @@ public static partial class RandomTools
         return new DiceResult(rolls, rolls.Sum() + modifier);
     }
 
-    [McpServerTool(Name = "shuffle")]
+    [McpServerTool(Name = "shuffle", UseStructuredContent = true)]
     [Description("Return the items in a random order (Fisher–Yates). Optionally seeded.")]
     public static IReadOnlyList<string> Shuffle(
         [Description("The items to shuffle.")] string[] items,
@@ -52,7 +52,7 @@ public static partial class RandomTools
         return copy;
     }
 
-    [McpServerTool(Name = "sample")]
+    [McpServerTool(Name = "sample", UseStructuredContent = true)]
     [Description("Pick a number of items at random without replacement. Optionally seeded.")]
     public static IReadOnlyList<string> Sample(
         [Description("The items to sample from.")] string[] items,

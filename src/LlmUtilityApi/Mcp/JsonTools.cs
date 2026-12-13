@@ -10,7 +10,7 @@ namespace LlmUtilityApi.Mcp;
 [McpServerToolType]
 public static class JsonTools
 {
-    [McpServerTool(Name = "json_query")]
+    [McpServerTool(Name = "json_query", UseStructuredContent = true)]
     [Description("Query a JSON document with a JSONPath expression (e.g. '$.items[*].name'). Returns the matched values as a JSON array.")]
     public static JsonNode Query(
         [Description("The JSON document.")] string json,
@@ -32,7 +32,7 @@ public static class JsonTools
         return new JsonArray(values);
     }
 
-    [McpServerTool(Name = "json_validate")]
+    [McpServerTool(Name = "json_validate", UseStructuredContent = true)]
     [Description("Validate a JSON document against a JSON Schema. Returns whether it is valid and any errors.")]
     public static ValidateResult Validate(
         [Description("The JSON document to validate.")] string json,
@@ -61,7 +61,7 @@ public static class JsonTools
         return new ValidateResult(result.IsValid, errors);
     }
 
-    [McpServerTool(Name = "json_format")]
+    [McpServerTool(Name = "json_format", UseStructuredContent = true)]
     [Description("Re-serialize a JSON document, pretty-printed (indented) or minified.")]
     public static string Format(
         [Description("The JSON document.")] string json,

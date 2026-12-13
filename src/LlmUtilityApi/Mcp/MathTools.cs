@@ -10,7 +10,7 @@ namespace LlmUtilityApi.Mcp;
 [McpServerToolType]
 public static class MathTools
 {
-    [McpServerTool(Name = "math_eval")]
+    [McpServerTool(Name = "math_eval", UseStructuredContent = true)]
     [Description("Evaluate a mathematical expression exactly (decimal). Supports + - * / %, parentheses, " +
         "comparisons, and functions like Abs, Sqrt, Pow, Round, Min, Max, Sin, Cos, Log.")]
     public static MathResult Eval(
@@ -27,7 +27,7 @@ public static class MathTools
         }
     }
 
-    [McpServerTool(Name = "convert_unit")]
+    [McpServerTool(Name = "convert_unit", UseStructuredContent = true)]
     [Description("Convert a value between units of the same physical quantity, e.g. quantity 'Length' " +
         "from 'km' to 'mi', or quantity 'Mass' from 'kg' to 'lb'.")]
     public static UnitResult ConvertUnit(

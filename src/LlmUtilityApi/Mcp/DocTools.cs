@@ -13,7 +13,7 @@ public sealed class DocTools
 
     public DocTools(IOptions<DocOptions> opts) => _opts = opts.Value;
 
-    [McpServerTool(Name = "extract_text")]
+    [McpServerTool(Name = "extract_text", UseStructuredContent = true)]
     [Description("Extract plain text from a base64-encoded document. Detects PDF, Word (.docx), HTML, or plain text " +
         "(by the optional filename/media-type hint, else by content).")]
     public ExtractResult ExtractText(
@@ -50,7 +50,7 @@ public sealed class DocTools
         }
     }
 
-    [McpServerTool(Name = "chunk")]
+    [McpServerTool(Name = "chunk", UseStructuredContent = true)]
     [Description("Split text into overlapping character chunks for embedding/RAG. Cuts are nudged to whitespace.")]
     public ChunkResult Chunk(
         [Description("The text to chunk.")] string text,

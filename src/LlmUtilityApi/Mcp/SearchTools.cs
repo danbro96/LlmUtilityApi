@@ -12,7 +12,7 @@ public sealed class SearchTools
 
     public SearchTools(WebSearchService search) => _search = search;
 
-    [McpServerTool(Name = "web_search")]
+    [McpServerTool(Name = "web_search", UseStructuredContent = true)]
     [Description("Search the web via the configured SearXNG instance and return ranked results " +
         "(title, url, snippet). Follow up with fetch_url on a chosen result to read the page.")]
     public async Task<WebSearchResult> WebSearch(

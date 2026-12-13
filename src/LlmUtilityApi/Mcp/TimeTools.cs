@@ -9,7 +9,7 @@ namespace LlmUtilityApi.Mcp;
 [McpServerToolType]
 public static class TimeTools
 {
-    [McpServerTool(Name = "time_now")]
+    [McpServerTool(Name = "time_now", UseStructuredContent = true)]
     [Description("Current date/time as UTC ISO-8601 + Unix seconds. Optionally also rendered in an IANA timezone.")]
     public static NowResult Now(
         [Description("IANA timezone, e.g. 'Europe/Stockholm' (optional).")] string? timezone = null)
@@ -23,7 +23,7 @@ public static class TimeTools
         return new NowResult(utc.ToString("o"), utc.ToUnixTimeSeconds(), tz.Id, local.ToString("o"));
     }
 
-    [McpServerTool(Name = "time_add")]
+    [McpServerTool(Name = "time_add", UseStructuredContent = true)]
     [Description("Add a duration to an ISO-8601 timestamp. Returns the resulting timestamp (ISO-8601).")]
     public static string Add(
         [Description("Base timestamp, ISO-8601, e.g. '2026-06-28T10:00:00Z'.")] string timestamp,
@@ -36,7 +36,7 @@ public static class TimeTools
         return ts.AddDays(days).AddHours(hours).AddMinutes(minutes).AddSeconds(seconds).ToString("o");
     }
 
-    [McpServerTool(Name = "time_diff")]
+    [McpServerTool(Name = "time_diff", UseStructuredContent = true)]
     [Description("Difference between two ISO-8601 timestamps (to - from), in seconds and as a human string.")]
     public static DiffResult Diff(
         [Description("Start timestamp, ISO-8601.")] string from,
@@ -46,7 +46,7 @@ public static class TimeTools
         return new DiffResult(span.TotalSeconds, Humanize(span));
     }
 
-    [McpServerTool(Name = "time_parse")]
+    [McpServerTool(Name = "time_parse", UseStructuredContent = true)]
     [Description("Parse a date/time string into UTC ISO-8601 + Unix seconds.")]
     public static ParseResult ParseTimestamp(
         [Description("A date/time string, e.g. '28 June 2026 10:00 +02:00'.")] string text)
@@ -55,7 +55,7 @@ public static class TimeTools
         return new ParseResult(ts.ToUniversalTime().ToString("o"), ts.ToUnixTimeSeconds());
     }
 
-    [McpServerTool(Name = "time_format")]
+    [McpServerTool(Name = "time_format", UseStructuredContent = true)]
     [Description("Format an ISO-8601 timestamp with a .NET format string, optionally in an IANA timezone.")]
     public static string Format(
         [Description("Timestamp, ISO-8601.")] string timestamp,
@@ -75,7 +75,7 @@ public static class TimeTools
         }
     }
 
-    [McpServerTool(Name = "time_relative")]
+    [McpServerTool(Name = "time_relative", UseStructuredContent = true)]
     [Description("Human relative description of an ISO-8601 timestamp versus now, e.g. 'in 3 days' or '2 hours ago'.")]
     public static string Relative(
         [Description("Timestamp, ISO-8601.")] string timestamp)
@@ -85,7 +85,7 @@ public static class TimeTools
         return span >= TimeSpan.Zero ? $"in {human}" : $"{human} ago";
     }
 
-    [McpServerTool(Name = "cron_next")]
+    [McpServerTool(Name = "cron_next", UseStructuredContent = true)]
     [Description("Next occurrence(s) of a cron expression (5-field, or 6-field with seconds). Returns ISO-8601 timestamps.")]
     public static IReadOnlyList<string> CronNext(
         [Description("Cron expression, e.g. '0 9 * * 1-5' (weekdays 09:00).")] string cron,
